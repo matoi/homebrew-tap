@@ -2,8 +2,8 @@ class ViewFile < Formula
   desc "Format-aware terminal and macOS file viewer"
   homepage "https://github.com/matoi/view-file"
   url "https://github.com/matoi/view-file.git",
-      tag:      "v0.1.1",
-      revision: "5defa45add0130cc5b1d6dbc993d4171167a31ea"
+      tag:      "v0.2.0",
+      revision: "dbd4998e5418e290dcfeca216dc248a3f96e2f21"
   license "GPL-3.0-or-later"
   head "https://github.com/matoi/view-file.git", branch: "main"
 
