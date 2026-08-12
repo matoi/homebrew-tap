@@ -2,9 +2,10 @@ class ViewFile < Formula
   desc "Format-aware terminal and macOS file viewer"
   homepage "https://github.com/matoi/view-file"
   url "https://github.com/matoi/view-file.git",
-      tag:      "v0.2.0",
-      revision: "dbd4998e5418e290dcfeca216dc248a3f96e2f21"
+      revision: "c6f60e8eefd1103a672cdfa69e04f3d3ac3accbb"
+  version "0.2.0"
   license "GPL-3.0-or-later"
+  revision 1
   head "https://github.com/matoi/view-file.git", branch: "main"
 
   depends_on "bat"
@@ -22,6 +23,7 @@ class ViewFile < Formula
   end
 
   test do
+    assert_equal "view-file 0.2.0\n", shell_output("#{bin}/view-file --version")
     assert_match "usage: view-file", shell_output("#{bin}/view-file --help 2>&1")
     assert_match "usage: view-file", shell_output("#{bin}/vf --help 2>&1")
     assert_match "hello", pipe_output("#{bin}/view-file --type source -", "hello\n")

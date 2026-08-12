@@ -2,9 +2,10 @@ class LessMigemo < Formula
   desc "Pager with C/Migemo search support"
   homepage "https://github.com/matoi/less"
   url "https://github.com/matoi/less.git",
-      revision: "f84e515a89f9ccaf1339c5ff63786a9240393b5a"
+      revision: "a558dde627fee810418caaccffb8b54916acaafd"
   version "708-migemo.1"
   license "GPL-3.0-or-later"
+  revision 1
   head "https://github.com/matoi/less.git", branch: "feature/migemo"
 
   depends_on "autoconf" => :build
@@ -28,7 +29,7 @@ class LessMigemo < Formula
 
   test do
     output = shell_output("#{bin}/less --migemo --version")
-    assert_match "less 708", output
+    assert_match "less-migemo 708-migemo.1 (based on less 708; PCRE2 regular expressions)", output
     refute_match "Warning: cannot enable Migemo", output
     assert_match "--migemo", shell_output("#{bin}/less --help")
   end
