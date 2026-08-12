@@ -1,9 +1,9 @@
 class LessMigemo < Formula
   desc "Pager with C/Migemo search support"
   homepage "https://github.com/matoi/less"
-  url "https://github.com/matoi/less.git",
-      revision: "a558dde627fee810418caaccffb8b54916acaafd"
+  url "https://github.com/matoi/less/archive/a558dde627fee810418caaccffb8b54916acaafd.tar.gz"
   version "708-migemo.1"
+  sha256 "124678eefccab8081f112a952df1d00ae64a590c2b38b33966d55e92085b6d35"
   license "GPL-3.0-or-later"
   revision 1
   head "https://github.com/matoi/less.git", branch: "feature/migemo"
