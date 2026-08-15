@@ -2,6 +2,16 @@
 
 Homebrew formulae maintained by matoi.
 
+## Emacs Lookup
+
+Install Lookup for Emacs together with EBLook and the EB Library:
+
+```sh
+brew install matoi/tap/emacs-lookup
+```
+
+The dependency chain is `emacs-lookup` -> `eblook` -> `eb`.
+
 ## view-file
 
 Format-aware file viewer for terminals and macOS GUI sessions. Install it and
