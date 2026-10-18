@@ -6,12 +6,31 @@ class EmacsLookup < Formula
   sha256 "d0298ff487d7b6a05cbc0695c8bcd716c5eee3d5a9c3ae177c2b3341aea08d90"
   license "GPL-2.0-or-later"
 
+  EMACS_PLUS_FORMULAE = %w[
+    d12frosted/emacs-plus/emacs-plus@31
+    d12frosted/emacs-plus/emacs-plus@30
+  ].freeze
+
+  def self.emacs_plus_formula
+    EMACS_PLUS_FORMULAE.find do |formula_name|
+      Utils::Path.formula_any_version_installed?(formula_name)
+    end || EMACS_PLUS_FORMULAE.first
+  end
+
   depends_on "texinfo" => :build
-  depends_on "d12frosted/emacs-plus/emacs-plus@30"
+  depends_on emacs_plus_formula
   depends_on "matoi/tap/eblook"
 
+  def emacs_executable
+    EMACS_PLUS_FORMULAE.each do |formula_name|
+      candidate = formula_opt_bin(formula_name)/"emacs"
+      return candidate if candidate.exist?
+    end
+    formula_opt_bin(self.class.emacs_plus_formula)/"emacs"
+  end
+
   def install
-    emacs = formula_opt_bin("d12frosted/emacs-plus/emacs-plus@30")/"emacs"
+    emacs = emacs_executable
     ENV["EMACS"] = emacs.to_s
     system "./configure", "--prefix=#{prefix}"
     system "make"
@@ -22,7 +41,7 @@ class EmacsLookup < Formula
   end
 
   test do
-    emacs = formula_opt_bin("d12frosted/emacs-plus/emacs-plus@30")/"emacs"
+    emacs = emacs_executable
     lisp = share/"emacs/site-lisp/lookup"
     output = shell_output(
       "#{emacs} --batch -Q -L #{lisp} " \
