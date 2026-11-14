@@ -1,11 +1,10 @@
 class LessMigemo < Formula
   desc "Pager with C/Migemo search support"
   homepage "https://github.com/matoi/less"
-  url "https://github.com/matoi/less/archive/a558dde627fee810418caaccffb8b54916acaafd.tar.gz"
-  version "708-migemo.1"
-  sha256 "124678eefccab8081f112a952df1d00ae64a590c2b38b33966d55e92085b6d35"
+  url "https://github.com/matoi/less/archive/refs/tags/710-migemo.1.tar.gz"
+  version "710-migemo.1"
+  sha256 "b011cb56b8ea29be64da9e05ff0e10be01b2dcb0ad202ac6771c379f1e95556d"
   license "GPL-3.0-or-later"
-  revision 1
   head "https://github.com/matoi/less.git", branch: "feature/migemo"
 
   depends_on "autoconf" => :build
@@ -29,7 +28,7 @@ class LessMigemo < Formula
 
   test do
     output = shell_output("#{bin}/less --migemo --version")
-    assert_match "less-migemo 708-migemo.1 (based on less 708; PCRE2 regular expressions)", output
+    assert_match "less-migemo 710-migemo.1 (based on less 710; PCRE2 regular expressions)", output
     refute_match "Warning: cannot enable Migemo", output
     assert_match "--migemo", shell_output("#{bin}/less --help")
   end
