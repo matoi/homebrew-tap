@@ -3,7 +3,7 @@ class ChordisBridge < Formula
   homepage "https://github.com/matoi/chordis-bridge"
   url "https://github.com/matoi/chordis-bridge.git",
       tag:      "v0.1.0",
-      revision: "ab952337529578b673d042a754e8884c76416651"
+      revision: "83c463401b896e178c5b8703e2883c95b78bd0b6"
   license "MIT"
   head "https://github.com/matoi/chordis-bridge.git", branch: "main"
 
@@ -26,8 +26,9 @@ class ChordisBridge < Formula
         "com.google.inputmethod.Japanese.base" = true
         "com.google.inputmethod.Japanese.Roman" = false
 
-      Toggling "Disable Chord Input Layer" in the menu bar saves
-      `disable_chord_layer` to config.toml for future logins.
+      Toggling "Disable Chord Input Layer" in the menu bar applies to the
+      current session only and does not modify config.toml. To change the
+      startup default, edit config.toml directly (then choose "Reload Config").
 
       CLI startup options (`chordis-bridge --help` for full list):
         chordis-bridge --headless --debug       # terminal mode with verbose logs
