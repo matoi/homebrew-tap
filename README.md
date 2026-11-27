@@ -2,6 +2,17 @@
 
 Homebrew formulae maintained by matoi.
 
+## chordis-bridge
+
+Host OS IME synchronization helper for
+[zmk-chord-input-system](https://github.com/matoi/zmk-chord-input-system)
+(Chordis) on macOS:
+
+```sh
+brew install matoi/tap/chordis-bridge
+brew services start chordis-bridge
+```
+
 ## Emacs Lookup
 
 Install Lookup for Emacs together with EBLook and the EB Library:
