@@ -14,6 +14,33 @@ class ChordisBridge < Formula
     system "cargo", "install", *std_cargo_args(path: "app")
   end
 
+  def caveats
+    <<~EOS
+      Configuration file (used by `brew services` at startup):
+        ~/.config/chordis-bridge/config.toml
+
+      Example config.toml:
+        disable_chord_layer = false
+
+        [input_sources.overrides]
+        "com.google.inputmethod.Japanese.base" = true
+        "com.google.inputmethod.Japanese.Roman" = false
+
+      Toggling "Disable Chord Input Layer" in the menu bar saves
+      `disable_chord_layer` to config.toml for future logins.
+
+      CLI startup options (`chordis-bridge --help` for full list):
+        chordis-bridge --headless --debug       # terminal mode with verbose logs
+        chordis-bridge --disable-chord-layer    # start in default layout mode
+        chordis-bridge --enable-chord-layer     # start with Chord Input layer ON
+        chordis-bridge --config <PATH>          # use a custom config.toml
+        chordis-bridge --log-file <PATH>        # write rotating timestamped logs
+
+      Service logs (when running via `brew services`):
+        #{var}/log/chordis-bridge.log
+    EOS
+  end
+
   service do
     run [opt_bin/"chordis-bridge", "--log-file", var/"log/chordis-bridge.log"]
     keep_alive successful_exit: false
