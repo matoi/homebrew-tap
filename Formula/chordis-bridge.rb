@@ -2,8 +2,8 @@ class ChordisBridge < Formula
   desc "Host OS IME sync helper for zmk-chord-input-system (Chordis)"
   homepage "https://github.com/matoi/chordis-bridge"
   url "https://github.com/matoi/chordis-bridge.git",
-      tag:      "v0.2.0",
-      revision: "1958e95797fdb355483ec42707b813adc06e4acf"
+      tag:      "v0.3.0",
+      revision: "1bd66b4623b2236dfbeafbdc2ef8048c8f115c73"
   license "MIT"
   head "https://github.com/matoi/chordis-bridge.git", branch: "main"
 
