@@ -2,8 +2,8 @@ class ChordisBridge < Formula
   desc "Host OS IME sync helper for zmk-chord-input-system (Chordis)"
   homepage "https://github.com/matoi/chordis-bridge"
   url "https://github.com/matoi/chordis-bridge.git",
-      tag:      "v0.3.0",
-      revision: "1bd66b4623b2236dfbeafbdc2ef8048c8f115c73"
+      tag:      "v0.3.1",
+      revision: "59667d252e11c57914e37a5e1916689ae8c22f97"
   license "MIT"
   head "https://github.com/matoi/chordis-bridge.git", branch: "main"
 
@@ -12,30 +12,77 @@ class ChordisBridge < Formula
 
   def install
     system "cargo", "install", *std_cargo_args(path: "app")
+
+    app_bundle = prefix/"ChordisBridge.app"
+    contents = app_bundle/"Contents"
+    macos_dir = contents/"MacOS"
+    macos_dir.mkpath
+
+    # Package the binary inside ChordisBridge.app and expose the CLI via symlink
+    # so both the menu bar app and `chordis-bridge` CLI share one binary.
+    mv bin/"chordis-bridge", macos_dir/"chordis-bridge"
+    bin.install_symlink macos_dir/"chordis-bridge"
+
+    (contents/"Info.plist").write <<~PLIST
+      <?xml version="1.0" encoding="UTF-8"?>
+      <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+      <plist version="1.0">
+      <dict>
+        <key>CFBundleDevelopmentRegion</key>
+        <string>en</string>
+        <key>CFBundleDisplayName</key>
+        <string>Chordis Bridge</string>
+        <key>CFBundleExecutable</key>
+        <string>chordis-bridge</string>
+        <key>CFBundleIdentifier</key>
+        <string>com.matoi.chordis-bridge</string>
+        <key>CFBundleInfoDictionaryVersion</key>
+        <string>6.0</string>
+        <key>CFBundleName</key>
+        <string>ChordisBridge</string>
+        <key>CFBundlePackageType</key>
+        <string>APPL</string>
+        <key>CFBundleShortVersionString</key>
+        <string>#{version}</string>
+        <key>CFBundleVersion</key>
+        <string>#{version}</string>
+        <key>LSMinimumSystemVersion</key>
+        <string>13.0</string>
+        <key>LSUIElement</key>
+        <true/>
+        <key>NSHighResolutionCapable</key>
+        <true/>
+      </dict>
+      </plist>
+    PLIST
+
+    system "/usr/bin/codesign", "--force", "--deep", "--sign", "-", app_bundle
   end
 
   def caveats
     <<~EOS
-      Configuration file (used by `brew services` at startup):
+      ChordisBridge.app has been installed at:
+        #{opt_prefix}/ChordisBridge.app
+
+      To make it available in ~/Applications (automatically follows upgrades)
+      and start it:
+        mkdir -p ~/Applications
+        ln -sfn #{opt_prefix}/ChordisBridge.app ~/Applications/ChordisBridge.app
+        open ~/Applications/ChordisBridge.app
+
+      Enable "Launch at Login" from the menu bar icon to register it directly in
+      macOS Login Items (no `brew services` or LaunchAgent daemon plist needed).
+
+      If migrating from an earlier `brew services` install, stop and remove the
+      legacy LaunchAgent once:
+        brew services stop chordis-bridge
+        rm -f ~/Library/LaunchAgents/sh.brew.chordis-bridge.plist
+
+      Configuration file:
         ~/.config/chordis-bridge/config.toml
 
-      Example config.toml (omit [[input_sources.slots]] for auto-enumeration,
-      or run `chordis-bridge --write-config` to generate from enabled sources):
-        disable_chord_layer = false
-
-        [[input_sources.slots]]
-        id = 0
-        badge = "A"
-        source_id = "com.apple.keylayout.ABC"
-
-        [[input_sources.slots]]
-        id = 1
-        badge = "あ"
-        source_id = "com.apple.inputmethod.Kotoeri.RomajiTyping.Japanese"
-
-      Toggling "Disable Chord Input Layer" in the menu bar applies to the
-      current session only and does not modify config.toml. To change the
-      startup default, edit config.toml directly (then choose "Reload Config").
+      Logs (written automatically when launched as ChordisBridge.app):
+        ~/Library/Logs/chordis-bridge.log
 
       CLI startup options (`chordis-bridge --help` for full list):
         chordis-bridge --headless --debug       # terminal mode with verbose logs
@@ -45,20 +92,13 @@ class ChordisBridge < Formula
         chordis-bridge --enable-chord-layer     # start with Chord Input layer ON
         chordis-bridge --config <PATH>          # use a custom config.toml
         chordis-bridge --log-file <PATH>        # write rotating timestamped logs
-
-      Service logs (when running via `brew services`):
-        #{var}/log/chordis-bridge.log
     EOS
   end
 
-  service do
-    run [opt_bin/"chordis-bridge", "--log-file", var/"log/chordis-bridge.log"]
-    keep_alive successful_exit: false
-    process_type :interactive
-    error_log_path var/"log/chordis-bridge.log.stderr"
-  end
-
   test do
+    assert_predicate prefix/"ChordisBridge.app/Contents/Info.plist", :exist?
+    assert_predicate prefix/"ChordisBridge.app/Contents/MacOS/chordis-bridge", :executable?
+    system "/usr/bin/codesign", "--verify", "--deep", "--strict", prefix/"ChordisBridge.app"
     assert_match "chordis-bridge #{version}", shell_output("#{bin}/chordis-bridge --version")
     assert_match "Host OS input source sync for zmk-chord-input-system", shell_output("#{bin}/chordis-bridge --help")
   end
