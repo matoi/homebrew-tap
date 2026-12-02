@@ -2,8 +2,8 @@ class ChordisBridge < Formula
   desc "Host OS IME sync helper for zmk-chord-input-system (Chordis)"
   homepage "https://github.com/matoi/chordis-bridge"
   url "https://github.com/matoi/chordis-bridge.git",
-      tag:      "v0.4.0",
-      revision: "af7d89bf892ad0c88042bde8ca8b3c8a4e52db1c"
+      tag:      "v0.4.1",
+      revision: "4f4593c0393d56e6c8757718569d4468b1599d9c"
   license "MIT"
   head "https://github.com/matoi/chordis-bridge.git", branch: "main"
 
@@ -100,6 +100,7 @@ class ChordisBridge < Formula
 
       CLI startup options (`chordis-bridge --help` for full list):
         chordis-bridge --headless --debug       # terminal mode with verbose logs
+        chordis-bridge --trace-timing           # stream & summarize live keystroke timing
         chordis-bridge --list-input-sources     # print enabled sources & IDs
         chordis-bridge --write-config           # write auto-generated config.toml
         chordis-bridge --disable-chord-layer    # start in default layout mode
