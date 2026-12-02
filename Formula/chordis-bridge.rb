@@ -92,11 +92,6 @@ class ChordisBridge < Formula
       Enable "Launch at Login" from the menu bar icon to register it directly in
       macOS Login Items (no `brew services` or LaunchAgent daemon plist needed).
 
-      If migrating from an earlier `brew services` install, stop and remove the
-      legacy LaunchAgent once:
-        brew services stop chordis-bridge
-        rm -f ~/Library/LaunchAgents/sh.brew.chordis-bridge.plist
-
       Configuration file:
         ~/.config/chordis-bridge/config.toml
 
