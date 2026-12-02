@@ -64,10 +64,29 @@ class ChordisBridge < Formula
       ChordisBridge.app has been installed at:
         #{opt_prefix}/ChordisBridge.app
 
-      To make it available in ~/Applications (automatically follows upgrades)
-      and start it:
-        mkdir -p ~/Applications
-        ln -sfn #{opt_prefix}/ChordisBridge.app ~/Applications/ChordisBridge.app
+      Formulas do not install apps into ~/Applications automatically.
+      Choose one of the following ways to place it in ~/Applications
+      (or substitute /Applications if you prefer):
+
+      1. Finder Alias (Spotlight & app icon support without duplicating files;
+         fails loudly once `brew upgrade` removes the old keg instead of
+         silently running a stale copy — recreate after `brew upgrade`):
+           mkdir -p ~/Applications
+           rm -rf ~/Applications/ChordisBridge.app
+           osascript -e "tell application \\"Finder\\" to make alias file to posix file \\"#{opt_prefix}/ChordisBridge.app\\" at posix file \\"$HOME/Applications\\" with properties {name:\\"ChordisBridge.app\\"}"
+
+      2. Copy (best Spotlight & app icon integration; re-copy after
+         `brew upgrade`, otherwise the stale copy keeps running unnoticed):
+           mkdir -p ~/Applications
+           rm -rf ~/Applications/ChordisBridge.app
+           cp -R "#{opt_prefix}/ChordisBridge.app" ~/Applications/
+
+      3. Symlink (automatically follows `brew upgrade`, though Spotlight and
+         app icon display may not work properly):
+           mkdir -p ~/Applications
+           ln -sfn "#{opt_prefix}/ChordisBridge.app" ~/Applications/ChordisBridge.app
+
+      Then launch it:
         open ~/Applications/ChordisBridge.app
 
       Enable "Launch at Login" from the menu bar icon to register it directly in
